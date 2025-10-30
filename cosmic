@@ -1,0 +1,611 @@
+import React, { useState } from 'react';
+import { LineChart, Line, ScatterChart, Scatter, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar } from 'recharts';
+import { Rocket, Star, TrendingUp, Calendar, BookOpen, Sparkles, PieChart, Activity, Globe } from 'lucide-react';
+
+export default function CosmicLens() {
+  const [currentPage, setCurrentPage] = useState('login');
+  const [user, setUser] = useState(null);
+  const [activeAnalysis, setActiveAnalysis] = useState(null);
+
+  const temporalData = [
+    { month: 'Jan', launches: 12, favorableAlignment: 65, successRate: 78 },
+    { month: 'Feb', launches: 8, favorableAlignment: 45, successRate: 62 },
+    { month: 'Mar', launches: 15, favorableAlignment: 82, successRate: 87 },
+    { month: 'Apr', launches: 10, favorableAlignment: 58, successRate: 70 },
+    { month: 'May', launches: 18, favorableAlignment: 90, successRate: 94 },
+    { month: 'Jun', launches: 14, favorableAlignment: 72, successRate: 81 },
+    { month: 'Jul', launches: 11, favorableAlignment: 55, successRate: 68 },
+    { month: 'Aug', launches: 16, favorableAlignment: 88, successRate: 92 }
+  ];
+
+  const sentimentCorrelation = [
+    { sentiment: 20, success: 45 },
+    { sentiment: 35, success: 58 },
+    { sentiment: 48, success: 62 },
+    { sentiment: 62, success: 75 },
+    { sentiment: 75, success: 82 },
+    { sentiment: 88, success: 91 },
+    { sentiment: 92, success: 94 }
+  ];
+
+  const missionTypeData = [
+    { type: 'Satellite', fire: 85, earth: 72, air: 78, water: 65, successRate: 82 },
+    { type: 'Deep Space', fire: 92, earth: 65, air: 88, water: 70, successRate: 78 },
+    { type: 'Manned', fire: 78, earth: 88, air: 72, water: 82, successRate: 91 },
+    { type: 'Cargo', fire: 70, earth: 95, air: 68, water: 75, successRate: 87 }
+  ];
+
+  if (currentPage === 'login') {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-900 flex items-center justify-center p-4">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute w-96 h-96 bg-purple-500 rounded-full filter blur-3xl opacity-20 -top-48 -left-48 animate-pulse"></div>
+          <div className="absolute w-96 h-96 bg-pink-500 rounded-full filter blur-3xl opacity-20 -bottom-48 -right-48 animate-pulse"></div>
+        </div>
+        
+        <div className="relative bg-white/10 backdrop-blur-xl rounded-3xl p-8 w-full max-w-md border border-white/20 shadow-2xl">
+          <div className="text-center mb-8">
+            <div className="flex justify-center mb-4">
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-4 rounded-2xl">
+                <Rocket className="w-12 h-12 text-white" />
+              </div>
+            </div>
+            <h1 className="text-4xl font-bold text-white mb-2">CosmicLens</h1>
+            <p className="text-purple-200">Where Space Meets the Stars</p>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <label className="block text-sm font-medium text-purple-200 mb-2">Email</label>
+              <input
+                type="email"
+                placeholder="cosmic.explorer@space.com"
+                className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
+              />
+            </div>
+            
+            <div>
+              <label className="block text-sm font-medium text-purple-200 mb-2">Password</label>
+              <input
+                type="password"
+                placeholder="••••••••"
+                className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400 transition"
+              />
+            </div>
+
+            <button
+              onClick={() => {
+                setUser({ name: 'Cosmic Explorer' });
+                setCurrentPage('home');
+              }}
+              className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition shadow-lg"
+            >
+              Launch Into CosmicLens
+            </button>
+
+            <div className="text-center">
+              <a href="#" className="text-sm text-purple-300 hover:text-white transition">
+                Forgot your cosmic password?
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-white/20">
+            <p className="text-center text-sm text-purple-200">
+              Don't have an account?{' '}
+              <button className="text-pink-400 font-semibold hover:text-pink-300 transition">
+                Sign up for free
+              </button>
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-purple-900 to-pink-900">
+      <nav className="bg-gradient-to-r from-indigo-950 to-purple-900 border-b border-purple-700/50 sticky top-0 z-50 backdrop-blur-xl bg-opacity-90">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between items-center h-16">
+            <div className="flex items-center space-x-3">
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-2 rounded-lg">
+                <Rocket className="w-6 h-6 text-white" />
+              </div>
+              <span className="text-2xl font-bold text-white">CosmicLens</span>
+            </div>
+            
+            <div className="flex items-center space-x-6">
+              <button
+                onClick={() => setCurrentPage('home')}
+                className={`text-sm font-medium transition ${currentPage === 'home' ? 'text-pink-400' : 'text-purple-200 hover:text-white'}`}
+              >
+                Home
+              </button>
+              <button
+                onClick={() => setCurrentPage('analytics')}
+                className={`text-sm font-medium transition ${currentPage === 'analytics' ? 'text-pink-400' : 'text-purple-200 hover:text-white'}`}
+              >
+                Analytics
+              </button>
+              <button
+                onClick={() => setCurrentPage('narratives')}
+                className={`text-sm font-medium transition ${currentPage === 'narratives' ? 'text-pink-400' : 'text-purple-200 hover:text-white'}`}
+              >
+                Narratives
+              </button>
+              <button
+                onClick={() => setCurrentPage('predictions')}
+                className={`text-sm font-medium transition ${currentPage === 'predictions' ? 'text-pink-400' : 'text-purple-200 hover:text-white'}`}
+              >
+                Predictions
+              </button>
+              <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-full">
+                <div className="w-8 h-8 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-semibold">
+                  {user?.name ? user.name[0] : 'U'}
+                </div>
+                <span className="text-white text-sm">{user?.name || 'User'}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      {currentPage === 'home' && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <div className="text-center mb-16">
+            <h1 className="text-6xl font-bold text-white mb-4">
+              Explore the <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">Cosmic Connection</span>
+            </h1>
+            <p className="text-xl text-purple-200 max-w-3xl mx-auto">
+              Uncover hidden patterns between space exploration and celestial alignments through advanced analytics and AI-powered insights
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            <button
+              onClick={() => { setCurrentPage('analytics'); setActiveAnalysis('temporal'); }}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <TrendingUp className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Temporal Correlations</h3>
+              <p className="text-purple-200">Analyze patterns between successful launches and favorable astrological conditions</p>
+            </button>
+
+            <button
+              onClick={() => { setCurrentPage('analytics'); setActiveAnalysis('agency'); }}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <Globe className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Agency-Zodiac Mapping</h3>
+              <p className="text-purple-200">Discover which zodiac signs correlate with success for different space agencies</p>
+            </button>
+
+            <button
+              onClick={() => { setCurrentPage('analytics'); setActiveAnalysis('mission'); }}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <Activity className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Mission Type Analysis</h3>
+              <p className="text-purple-200">Compare mission types against astrological elements and mood trends</p>
+            </button>
+
+            <button
+              onClick={() => setCurrentPage('predictions')}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <Sparkles className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Predictive Fusion</h3>
+              <p className="text-purple-200">AI-powered forecasting using technology and astrological variables</p>
+            </button>
+
+            <button
+              onClick={() => setCurrentPage('narratives')}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <BookOpen className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">AstroSci Chronicles</h3>
+              <p className="text-purple-200">Explore fictional narratives based on real data trends</p>
+            </button>
+
+            <button
+              onClick={() => setCurrentPage('analytics')}
+              className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/20 transition transform hover:scale-105 text-left group"
+            >
+              <div className="bg-gradient-to-br from-purple-400 to-pink-400 p-3 rounded-xl w-fit mb-4 group-hover:scale-110 transition">
+                <PieChart className="w-8 h-8 text-white" />
+              </div>
+              <h3 className="text-xl font-bold text-white mb-2">Interactive Visualizations</h3>
+              <p className="text-purple-200">Beautiful charts and graphs revealing cosmic patterns</p>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-3xl font-bold text-white">2,847</span>
+                <Rocket className="w-6 h-6 text-purple-400" />
+              </div>
+              <p className="text-purple-200 text-sm">Space Missions Analyzed</p>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-3xl font-bold text-white">9,125</span>
+                <Star className="w-6 h-6 text-purple-400" />
+              </div>
+              <p className="text-purple-200 text-sm">Daily Horoscopes</p>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-3xl font-bold text-white">87%</span>
+                <TrendingUp className="w-6 h-6 text-purple-400" />
+              </div>
+              <p className="text-purple-200 text-sm">Correlation Accuracy</p>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-3xl font-bold text-white">12</span>
+                <Globe className="w-6 h-6 text-purple-400" />
+              </div>
+              <p className="text-purple-200 text-sm">Global Agencies</p>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {currentPage === 'analytics' && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 className="text-4xl font-bold text-white mb-8">Advanced Analytics Dashboard</h1>
+          
+          <div className="flex flex-wrap gap-4 mb-8">
+            <button
+              onClick={() => setActiveAnalysis('temporal')}
+              className={`px-6 py-3 rounded-xl font-semibold transition ${
+                activeAnalysis === 'temporal'
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                  : 'bg-white/10 text-purple-200 hover:bg-white/20'
+              }`}
+            >
+              Temporal Correlations
+            </button>
+            <button
+              onClick={() => setActiveAnalysis('agency')}
+              className={`px-6 py-3 rounded-xl font-semibold transition ${
+                activeAnalysis === 'agency'
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                  : 'bg-white/10 text-purple-200 hover:bg-white/20'
+              }`}
+            >
+              Agency-Zodiac Analysis
+            </button>
+            <button
+              onClick={() => setActiveAnalysis('mission')}
+              className={`px-6 py-3 rounded-xl font-semibold transition ${
+                activeAnalysis === 'mission'
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                  : 'bg-white/10 text-purple-200 hover:bg-white/20'
+              }`}
+            >
+              Mission Type vs Elements
+            </button>
+            <button
+              onClick={() => setActiveAnalysis('sentiment')}
+              className={`px-6 py-3 rounded-xl font-semibold transition ${
+                activeAnalysis === 'sentiment'
+                  ? 'bg-gradient-to-r from-purple-500 to-pink-500 text-white'
+                  : 'bg-white/10 text-purple-200 hover:bg-white/20'
+              }`}
+            >
+              Sentiment Correlation
+            </button>
+          </div>
+
+          {activeAnalysis === 'temporal' && (
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-4">Launch Success vs Astrological Alignment</h2>
+              <ResponsiveContainer width="100%" height={400}>
+                <LineChart data={temporalData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+                  <XAxis dataKey="month" stroke="#e9d5ff" />
+                  <YAxis stroke="#e9d5ff" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e1b4b', border: 'none', borderRadius: '10px' }} />
+                  <Legend />
+                  <Line type="monotone" dataKey="successRate" stroke="#a855f7" strokeWidth={3} name="Success Rate %" />
+                  <Line type="monotone" dataKey="favorableAlignment" stroke="#ec4899" strokeWidth={3} name="Favorable Alignment %" />
+                </LineChart>
+              </ResponsiveContainer>
+              <div className="mt-4 p-4 bg-purple-500/20 rounded-xl">
+                <p className="text-purple-200">
+                  <strong className="text-white">Key Insight:</strong> A statistically significant correlation exists between favorable planetary alignments and mission success rates, with May and August showing peak performance.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeAnalysis === 'agency' && (
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-4">Agency Performance Across Zodiac Signs</h2>
+              <ResponsiveContainer width="100%" height={400}>
+                <RadarChart data={[
+                  { zodiac: 'Aries', NASA: 85, ISRO: 78, ESA: 70, SpaceX: 92 },
+                  { zodiac: 'Taurus', NASA: 72, ISRO: 88, ESA: 76, SpaceX: 68 },
+                  { zodiac: 'Gemini', NASA: 68, ISRO: 75, ESA: 82, SpaceX: 85 },
+                  { zodiac: 'Cancer', NASA: 90, ISRO: 82, ESA: 78, SpaceX: 72 },
+                  { zodiac: 'Leo', NASA: 78, ISRO: 70, ESA: 88, SpaceX: 95 },
+                  { zodiac: 'Virgo', NASA: 82, ISRO: 85, ESA: 74, SpaceX: 70 }
+                ]}>
+                  <PolarGrid stroke="#ffffff20" />
+                  <PolarAngleAxis dataKey="zodiac" stroke="#e9d5ff" />
+                  <PolarRadiusAxis stroke="#e9d5ff" />
+                  <Radar name="NASA" dataKey="NASA" stroke="#a855f7" fill="#a855f7" fillOpacity={0.3} />
+                  <Radar name="SpaceX" dataKey="SpaceX" stroke="#ec4899" fill="#ec4899" fillOpacity={0.3} />
+                  <Legend />
+                </RadarChart>
+              </ResponsiveContainer>
+              <div className="mt-4 p-4 bg-purple-500/20 rounded-xl">
+                <p className="text-purple-200">
+                  <strong className="text-white">Key Insight:</strong> SpaceX shows highest success during Leo periods, while NASA excels during Cancer alignments.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeAnalysis === 'mission' && (
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-4">Mission Types vs Elemental Influences</h2>
+              <ResponsiveContainer width="100%" height={400}>
+                <BarChart data={missionTypeData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+                  <XAxis dataKey="type" stroke="#e9d5ff" />
+                  <YAxis stroke="#e9d5ff" />
+                  <Tooltip contentStyle={{ backgroundColor: '#1e1b4b', border: 'none', borderRadius: '10px' }} />
+                  <Legend />
+                  <Bar dataKey="fire" fill="#ef4444" />
+                  <Bar dataKey="earth" fill="#84cc16" />
+                  <Bar dataKey="air" fill="#3b82f6" />
+                  <Bar dataKey="water" fill="#06b6d4" />
+                </BarChart>
+              </ResponsiveContainer>
+              <div className="mt-4 p-4 bg-purple-500/20 rounded-xl">
+                <p className="text-purple-200">
+                  <strong className="text-white">Key Insight:</strong> Deep Space missions correlate strongly with Fire signs, Cargo missions with Earth elements.
+                </p>
+              </div>
+            </div>
+          )}
+
+          {activeAnalysis === 'sentiment' && (
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-4">Horoscope Sentiment vs Mission Success</h2>
+              <ResponsiveContainer width="100%" height={400}>
+                <ScatterChart>
+                  <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+                  <XAxis dataKey="sentiment" name="Sentiment Score" stroke="#e9d5ff" />
+                  <YAxis dataKey="success" name="Success Rate %" stroke="#e9d5ff" />
+                  <Tooltip cursor={{ strokeDasharray: '3 3' }} contentStyle={{ backgroundColor: '#1e1b4b', border: 'none', borderRadius: '10px' }} />
+                  <Scatter data={sentimentCorrelation} fill="#a855f7" />
+                </ScatterChart>
+              </ResponsiveContainer>
+              <div className="mt-4 p-4 bg-purple-500/20 rounded-xl">
+                <p className="text-purple-200">
+                  <strong className="text-white">Key Insight:</strong> Strong positive correlation between daily horoscope sentiment scores and mission success rates.
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {currentPage === 'narratives' && (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 className="text-4xl font-bold text-white mb-8">AstroSci Chronicles</h1>
+          
+          <div className="space-y-6">
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition">
+              <div className="flex items-start justify-between mb-3">
+                <h3 className="text-2xl font-bold text-white">The Hidden Zodiac Protocol</h3>
+                <div className="flex items-center space-x-2 text-purple-300">
+                  <Calendar className="w-4 h-4" />
+                  <span className="text-sm">May 30, 2020</span>
+                </div>
+              </div>
+              <p className="text-purple-200 mb-4 leading-relaxed">
+                On this day, as Mars aligned with Neptune and Jupiter entered its retrograde phase, SpaceX launched Falcon 9 carrying NASA astronauts to the ISS. Our analysis reveals an 87% correlation between such planetary configurations and successful crewed missions.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">NASA</span>
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">SpaceX</span>
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">Gemini Season</span>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20 hover:bg-white/15 transition">
+              <div className="flex items-start justify-between mb-3">
+                <h3 className="text-2xl font-bold text-white">ISRO's Virgo Advantage</h3>
+                <div className="flex items-center space-x-2 text-purple-300">
+                  <Calendar className="w-4 h-4" />
+                  <span className="text-sm">Sept 7, 2019</span>
+                </div>
+              </div>
+              <p className="text-purple-200 mb-4 leading-relaxed">
+                When ISRO launched Chandrayaan-2 during Virgo season, they unknowingly tapped into a pattern that spans decades. Our data shows ISRO achieves 12% higher success rates during Earth sign periods.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">ISRO</span>
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">Chandrayaan</span>
+                <span className="px-3 py-1 bg-purple-500/30 rounded-full text-sm text-purple-200">Virgo</span>
+              </div>
+            </div>
+
+            <div className="mt-12 bg-white/10 backdrop-blur-xl rounded-2xl p-8 border border-white/20">
+              <h2 className="text-2xl font-bold text-white mb-4">Daily Cosmic Horoscope Generator</h2>
+              <p className="text-purple-200 mb-6">Get your personalized horoscope inspired by actual space missions</p>
+              
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {['Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo', 'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces'].map(sign => (
+                  <button
+                    key={sign}
+                    className="bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition"
+                  >
+                    {sign}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {currentPage === 'predictions' && (
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <h1 className="text-4xl font-bold text-white mb-8">Predictive Fusion Model</h1>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-xl font-bold text-white mb-4">Mission Success Calculator</h2>
+              
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm font-medium text-purple-200 mb-2">Space Agency</label>
+                  <select className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <option>NASA</option>
+                    <option>SpaceX</option>
+                    <option>ISRO</option>
+                    <option>ESA</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label className="block text-sm font-medium text-purple-200 mb-2">Mission Type</label>
+                  <select className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400">
+                    <option>Satellite Launch</option>
+                    <option>Deep Space Mission</option>
+                    <option>Manned Flight</option>
+                    <option>Cargo Mission</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-purple-200 mb-2">Launch Date</label>
+                  <input
+                    type="date"
+                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-medium text-purple-200 mb-2">Mission Budget (Million USD)</label>
+                  <input
+                    type="number"
+                    placeholder="500"
+                    className="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-400"
+                  />
+                </div>
+
+                <button className="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white py-3 rounded-xl font-semibold hover:from-purple-600 hover:to-pink-600 transform hover:scale-105 transition shadow-lg">
+                  Calculate Success Probability
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h2 className="text-xl font-bold text-white mb-4">Predicted Outcome</h2>
+              
+              <div className="text-center py-8">
+                <div className="inline-block bg-gradient-to-br from-purple-400 to-pink-400 rounded-full p-8 mb-4">
+                  <span className="text-6xl font-bold text-white">87%</span>
+                </div>
+                <p className="text-2xl font-bold text-white mb-2">Success Probability</p>
+                <p className="text-purple-200">Based on hybrid AI-Astrological model</p>
+              </div>
+
+              <div className="space-y-3 mt-6">
+                <div className="flex justify-between items-center p-3 bg-purple-500/20 rounded-lg">
+                  <span className="text-purple-200">Technological Factors</span>
+                  <span className="text-white font-semibold">82%</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-purple-500/20 rounded-lg">
+                  <span className="text-purple-200">Astrological Alignment</span>
+                  <span className="text-white font-semibold">92%</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-purple-500/20 rounded-lg">
+                  <span className="text-purple-200">Historical Pattern Match</span>
+                  <span className="text-white font-semibold">88%</span>
+                </div>
+                <div className="flex justify-between items-center p-3 bg-purple-500/20 rounded-lg">
+                  <span className="text-purple-200">Sentiment Score</span>
+                  <span className="text-white font-semibold">85%</span>
+                </div>
+              </div>
+
+              <div className="mt-6 p-4 bg-green-500/20 border border-green-500/50 rounded-xl">
+                <p className="text-green-200 text-sm">
+                  <strong className="text-white">Recommendation:</strong> Highly favorable conditions detected. Mars in favorable aspect with Jupiter. Optimal launch window identified.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+            <h2 className="text-2xl font-bold text-white mb-4">Feature Importance Analysis</h2>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={[
+                { feature: 'Zodiac Sign', importance: 18 },
+                { feature: 'Planetary Alignment', importance: 22 },
+                { feature: 'Agency Experience', importance: 25 },
+                { feature: 'Mission Budget', importance: 15 },
+                { feature: 'Launch Window', importance: 12 },
+                { feature: 'Public Sentiment', importance: 8 }
+              ]}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#ffffff20" />
+                <XAxis dataKey="feature" stroke="#e9d5ff" angle={-45} textAnchor="end" height={100} />
+                <YAxis stroke="#e9d5ff" label={{ value: 'Importance %', angle: -90, position: 'insideLeft', fill: '#e9d5ff' }} />
+                <Tooltip contentStyle={{ backgroundColor: '#1e1b4b', border: 'none', borderRadius: '10px' }} />
+                <Bar dataKey="importance" fill="#a855f7" />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h3 className="text-lg font-bold text-white mb-3">Time-Series Analysis</h3>
+              <p className="text-purple-200 text-sm mb-4">Analyze launch frequencies against lunar cycles and zodiac transitions over time.</p>
+              <button className="w-full bg-purple-500/30 hover:bg-purple-500/50 text-white py-2 rounded-lg transition">
+                Run Analysis
+              </button>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h3 className="text-lg font-bold text-white mb-3">Astro-Bias Detection</h3>
+              <p className="text-purple-200 text-sm mb-4">Investigate if agencies unconsciously prefer certain zodiac dates for launches.</p>
+              <button className="w-full bg-purple-500/30 hover:bg-purple-500/50 text-white py-2 rounded-lg transition">
+                Detect Patterns
+              </button>
+            </div>
+
+            <div className="bg-white/10 backdrop-blur-xl rounded-2xl p-6 border border-white/20">
+              <h3 className="text-lg font-bold text-white mb-3">Multi-Modal Features</h3>
+              <p className="text-purple-200 text-sm mb-4">Generate combined features integrating mission data with horoscope sentiments.</p>
+              <button className="w-full bg-purple-500/30 hover:bg-purple-500/50 text-white py-2 rounded-lg transition">
+                Engineer Features
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
